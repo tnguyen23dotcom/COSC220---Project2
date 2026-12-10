@@ -62,7 +62,7 @@ void runStackMenu(const string &name){
                                         stack.PrintStack();
                                         break;
                                 case 5:
-                                        if (stack.isEmpty()) cout << "\nYes, the stack is empty.\n";
+                                        if (stack.IsEmpty()) cout << "\nYes, the stack is empty.\n";
                                         else cout << "\nNo, the stack has " << stack.size() << " item(s).\n";
                                         break;
                                 case 0:
@@ -129,7 +129,7 @@ void runQueueMenu(const string &name){
                                         queue.PrintQueue();
                                         break;
                                 case 5:
-                                        if (queue.isEmpty()) cout << "\nYes, the queue is empty.\n";
+                                        if (queue.IsEmpty()) cout << "\nYes, the queue is empty.\n";
                                         else cout << "\nNo, the queue has " << queue.size() << " item(s).\n";
                                         break;
                                 case 0:

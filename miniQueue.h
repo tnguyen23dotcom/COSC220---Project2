@@ -12,55 +12,55 @@
 #include <list>
 using namespace std;
 
-template<class DataType>
+//---------- queue implemented using <vector> ----------
+template <class DataType>
 class miniQueueVT{
 	private:
-		vector<DataType> content;
-		int elementCount;
+		vector<DataType> content;   // holds the queue elements
+		int elementCount;           // number of elements in the queue
 	public:
-		miniQueueVT();
-		~miniQueueVT();
-		void enqueue(const DataType&);
-		void dequeue();
-		DataType& front();
-		const DataType& front() const;
-		void PrintQueue() const;
-		bool isEmpty() const;
-		int size() const;
+		miniQueueVT();                      // constructor: queue size set to zero
+		~miniQueueVT();                     // destructor
+		void enqueue(const DataType &);     // add an item to the back of the queue
+		void dequeue();                     // remove the front item; exception if empty
+		DataType& front();                  // return the front item; exception if empty
+		void PrintQueue() const;            // print all queue content (FRONT to BACK)
+		bool IsEmpty() const;               // true if there are no elements in the queue
+		int size() const;                   // return the number of elements in the queue
 };
 
-template<class DataType>
+//---------- queue implemented using <list> ----------
+template <class DataType>
 class miniQueueLT{
-        private:
-                list<DataType> content;
-                int elementCount;
-        public:
-                miniQueueLT();
-                ~miniQueueLT();
-                void enqueue(const DataType&);
-                void dequeue();
-                DataType& front();
-                const DataType& front() const;
-                void PrintQueue() const;
-                bool isEmpty() const;
-                int size() const;
+	private:
+		list<DataType> content;     // holds the queue elements
+		int elementCount;           // number of elements in the queue
+	public:
+		miniQueueLT();                      // constructor: queue size set to zero
+		~miniQueueLT();                     // destructor
+		void enqueue(const DataType &);     // add an item to the back of the queue
+		void dequeue();                     // remove the front item; exception if empty
+		DataType& front();                  // return the front item; exception if empty
+		void PrintQueue() const;            // print all queue content (FRONT to BACK)
+		bool IsEmpty() const;               // true if there are no elements in the queue
+		int size() const;                   // return the number of elements in the queue
 };
 
-template<class DataType>
+//---------- queue implemented using a dynamic array ----------
+template <class DataType>
 class miniQueueDA{
-        private:
-                DataType* content;
-                int elementCount;
-        public:
-                miniQueueDA();
-                ~miniQueueDA();
-                void enqueue(const DataType&);
-                void dequeue();
-                DataType& front();
-                const DataType& front() const;
-                void PrintQueue() const;
-                bool isEmpty() const;
-                int size() const;
+	private:
+		DataType *content;          // pointer to the dynamic array
+		int elementCount;           // number of elements in the queue
+	public:
+		miniQueueDA();                      // constructor: queue size set to zero
+		~miniQueueDA();                     // destructor: free the dynamic array
+		void enqueue(const DataType &);     // add an item to the back of the queue
+		void dequeue();                     // remove the front item; exception if empty
+		DataType& front();                  // return the front item; exception if empty
+		void PrintQueue() const;            // print all queue content (FRONT to BACK)
+		bool IsEmpty() const;               // true if there are no elements in the queue
+		int size() const;                   // return the number of elements in the queue
 };
 
 #include "miniQueue.cpp"

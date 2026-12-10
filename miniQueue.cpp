@@ -27,20 +27,14 @@ void miniQueueVT<DataType>::enqueue(const DataType &item){
 
 template <typename DataType>
 void miniQueueVT<DataType>::dequeue(){
-    if (isEmpty()) throw emptyError("dequeue: queue is empty");
+    if (IsEmpty()) throw emptyError("dequeue: queue is empty");
     content.erase(content.begin());
     elementCount--;
 }
 
 template <typename DataType>
 DataType& miniQueueVT<DataType>::front(){
-    if (isEmpty()) throw emptyError("front: queue is empty");
-    return content[0];
-}
-
-template <typename DataType>
-const DataType& miniQueueVT<DataType>::front() const{
-    if (isEmpty()) throw emptyError("front: queue is empty");
+    if (IsEmpty()) throw emptyError("front: queue is empty");
     return content[0];
 }
 
@@ -59,7 +53,7 @@ void miniQueueVT<DataType>::PrintQueue() const{
 }
 
 template <typename DataType>
-bool miniQueueVT<DataType>::isEmpty() const{
+bool miniQueueVT<DataType>::IsEmpty() const{
     return elementCount == 0;
 }
 
@@ -87,20 +81,14 @@ void miniQueueLT<DataType>::enqueue(const DataType &item){
 
 template <typename DataType>
 void miniQueueLT<DataType>::dequeue(){
-    if (isEmpty()) throw emptyError("dequeue: queue is empty");
+    if (IsEmpty()) throw emptyError("dequeue: queue is empty");
     content.pop_front();
     elementCount--;
 }
 
 template <typename DataType>
 DataType& miniQueueLT<DataType>::front(){
-    if (isEmpty()) throw emptyError("front: queue is empty");
-    return content.front();
-}
-
-template <typename DataType>
-const DataType& miniQueueLT<DataType>::front() const{
-    if (isEmpty()) throw emptyError("front: queue is empty");
+    if (IsEmpty()) throw emptyError("front: queue is empty");
     return content.front();
 }
 
@@ -120,7 +108,7 @@ void miniQueueLT<DataType>::PrintQueue() const{
 }
 
 template <typename DataType>
-bool miniQueueLT<DataType>::isEmpty() const{
+bool miniQueueLT<DataType>::IsEmpty() const{
     return elementCount == 0;
 }
 
@@ -158,7 +146,7 @@ void miniQueueDA<DataType>::enqueue(const DataType &item){
 // Shift every element one slot to the left to remove the front
 template <typename DataType>
 void miniQueueDA<DataType>::dequeue(){
-    if (isEmpty())
+    if (IsEmpty())
         throw emptyError("dequeue: queue is empty");
     for (int i = 1; i < elementCount; i++)
         content[i - 1] = content[i];
@@ -167,14 +155,7 @@ void miniQueueDA<DataType>::dequeue(){
 
 template <typename DataType>
 DataType& miniQueueDA<DataType>::front(){
-    if (isEmpty())
-        throw emptyError("front: queue is empty");
-    return content[0];
-}
-
-template <typename DataType>
-const DataType& miniQueueDA<DataType>::front() const{
-    if (isEmpty())
+    if (IsEmpty())
         throw emptyError("front: queue is empty");
     return content[0];
 }
@@ -200,7 +181,7 @@ void miniQueueDA<DataType>::PrintQueue() const{
 }
 
 template <typename DataType>
-bool miniQueueDA<DataType>::isEmpty() const{
+bool miniQueueDA<DataType>::IsEmpty() const{
     return elementCount == 0;
 }
 

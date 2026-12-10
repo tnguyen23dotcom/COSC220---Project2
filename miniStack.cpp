@@ -25,7 +25,7 @@ int miniStackVT<DataType>::size() const{
 }
 
 template<typename DataType>
-bool miniStackVT<DataType>::isEmpty() const{
+bool miniStackVT<DataType>::IsEmpty() const{
     return elementCount==0;
 }
 
@@ -37,14 +37,14 @@ void miniStackVT<DataType>::Push(const DataType &item){
 
 template<typename DataType>
 void miniStackVT<DataType>::Pop(){
-    if (isEmpty()) throw emptyError("Pop: stack is empty");
+    if (IsEmpty()) throw emptyError("Pop: stack is empty");
     content.pop_back();
     elementCount--;
 }
 
 template<typename DataType>
 DataType& miniStackVT<DataType>::TopStack(){
-    if (isEmpty()) throw emptyError("TopStack: stack is empty");
+    if (IsEmpty()) throw emptyError("TopStack: stack is empty");
     return content.back();
 }
 
@@ -83,7 +83,7 @@ int miniStackLT<DataType>::size() const{
 }
 
 template <typename DataType>
-bool miniStackLT<DataType>::isEmpty() const{
+bool miniStackLT<DataType>::IsEmpty() const{
     return elementCount == 0;
 }
 
@@ -95,14 +95,14 @@ void miniStackLT<DataType>::Push(const DataType &item){
 
 template <typename DataType>
 void miniStackLT<DataType>::Pop(){
-    if (isEmpty()) throw emptyError("Pop: stack is empty");
+    if (IsEmpty()) throw emptyError("Pop: stack is empty");
     content.pop_back();
     elementCount--;
 }
 
 template <typename DataType>
 DataType& miniStackLT<DataType>::TopStack(){
-    if(isEmpty()) throw emptyError("TopStack: stack is empty");
+    if(IsEmpty()) throw emptyError("TopStack: stack is empty");
     return content.back();
 }
 
@@ -148,7 +148,7 @@ int miniStackDA<DataType>::size() const{
 }
 
 template <typename DataType>
-bool miniStackDA<DataType>::isEmpty() const{
+bool miniStackDA<DataType>::IsEmpty() const{
     return elementCount == 0;
 }
 
@@ -167,19 +167,19 @@ void miniStackDA<DataType>::Push(const DataType &item){
 
 template <typename DataType>
 void miniStackDA<DataType>::Pop(){
-    if(isEmpty())
+    if(IsEmpty())
         throw emptyError("Pop: stack is empty");
     elementCount--;
 }
 
 template <typename DataType>
 DataType& miniStackDA<DataType>::TopStack(){
-    if(isEmpty())
+    if(IsEmpty())
         throw emptyError("TopStack: stack is empty");
     return content[elementCount-1];
 }
 
-// Draws the stack as an array with index numbers (bottom = index 0)
+// Draws the stack as an array with index numbers, TOP to BOTTOM
 template <typename DataType>
 void miniStackDA<DataType>::PrintStack() const{
     cout << "Stack (dynamic array), size = " << elementCount << endl;
@@ -188,13 +188,13 @@ void miniStackDA<DataType>::PrintStack() const{
         return;
     }
     cout << "  index:";
-    for (int i = 0; i < elementCount; i++)
+    for (int i = elementCount - 1; i >= 0; i--)
         cout << setw(8) << i;
     cout << endl << "  value:";
-    for (int i = 0; i < elementCount; i++){
+    for (int i = elementCount - 1; i >= 0; i--){
         ostringstream cell;
         cell << "[" << content[i] << "]";
         cout << setw(8) << cell.str();
     }
-    cout << endl << "  bottom = index 0, top = index " << elementCount - 1 << endl;
+    cout << endl << "  top = index " << elementCount - 1 << " (left), bottom = index 0 (right)" << endl;
 }
