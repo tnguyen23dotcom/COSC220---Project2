@@ -24,10 +24,7 @@ class miniStackVT{
 		void Push(const DataType &);
 		void PrintStack() const;
 		void Pop();
-
 		DataType& TopStack();
-		const DataType& TopStack() const;
-
 };
 
 template <class DataType>
@@ -43,10 +40,7 @@ class miniStackLT{
                 void Push(const DataType &);
                 void PrintStack() const;
                 void Pop();
-
                 DataType& TopStack();
-                const DataType& TopStack() const;
-
 };
 
 template <class DataType>
@@ -62,10 +56,7 @@ class miniStackDA{
                 void Push(const DataType &);
                 void PrintStack() const;
                 void Pop();
-
                 DataType& TopStack();
-                const DataType& TopStack() const;
-
 };
 
 #include "miniStack.cpp"
